@@ -21,7 +21,7 @@ export default function GigsPage() {
     setGigs(filtered);
   }, [search, category, sortBy]);
 
-  const formatBudget = (n: number) => n >= 1000 ? `$${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)}K` : `$${n}`;
+  const formatBudget = (n: number) => n >= 1000 ? `₹${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)}L` : `₹${n}`;
   const timeAgo = (d: string) => {
     const diff = Date.now() - new Date(d).getTime();
     const days = Math.floor(diff / 86400000);

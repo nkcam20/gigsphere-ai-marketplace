@@ -36,7 +36,7 @@ export default function ClientDashboard() {
   const openGigs = gigs.filter(g => g.status === 'open').length;
 
   const metrics = [
-    { label: 'Total Spent', value: `$${totalSpent.toLocaleString()}`, color: '#6c5ce7', icon: '💰' },
+    { label: 'Total Spent', value: `₹${totalSpent.toLocaleString('en-IN')}`, color: '#6c5ce7', icon: '💰' },
     { label: 'Active Contracts', value: activeContracts.toString(), color: '#00cec9', icon: '📋' },
     { label: 'Open Gigs', value: openGigs.toString(), color: '#fd79a8', icon: '🎯' },
     { label: 'Total Gigs', value: gigs.length.toString(), color: '#fdcb6e', icon: '📊' },
@@ -123,7 +123,7 @@ export default function ClientDashboard() {
                           <p style={{ fontSize: 12, color: 'var(--text-muted)' }}>{gig.proposals_count} proposals</p>
                         </div>
                         <div className="gradient-text" style={{ fontSize: 20, fontWeight: 800 }}>
-                          ${gig.budget.toLocaleString()}
+                          ₹{gig.budget.toLocaleString('en-IN')}
                         </div>
                       </div>
                     </Link>
@@ -174,7 +174,7 @@ export default function ClientDashboard() {
                               <span className={`badge ${c.status === 'active' ? 'badge-success' : 'badge-warning'}`}>
                                 {c.status.toUpperCase()}
                               </span>
-                              <span className="gradient-text" style={{ fontSize: 18, fontWeight: 800 }}>${c.amount.toLocaleString()}</span>
+                              <span className="gradient-text" style={{ fontSize: 18, fontWeight: 800 }}>₹{c.amount.toLocaleString('en-IN')}</span>
                             </div>
                           </div>
                         </div>

@@ -92,7 +92,7 @@ export default function ProfileClient({ params }: { params: Promise<{ id: string
                 )}
                 {profileUser.hourly_rate > 0 && (
                   <span style={{ fontSize: 14, color: 'var(--text-secondary)' }}>
-                    💰 ${profileUser.hourly_rate}/hr
+                    💰 ₹{profileUser.hourly_rate}/hr
                   </span>
                 )}
                 <span style={{ fontSize: 14, color: 'var(--text-muted)' }}>
@@ -157,7 +157,7 @@ export default function ProfileClient({ params }: { params: Promise<{ id: string
               {profileUser.role === 'freelancer' && (
                 <div style={{ marginTop: 12 }}>
                   <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: 6 }}>
-                    Hourly Rate ($)
+                    Hourly Rate (₹)
                   </label>
                   <input
                     type="number"

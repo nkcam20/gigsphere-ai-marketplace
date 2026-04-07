@@ -11,7 +11,7 @@ const stats = [
   { label: 'Active Freelancers', value: '12,000+' },
   { label: 'Projects Completed', value: '45,000+' },
   { label: 'Client Satisfaction', value: '98.5%' },
-  { label: 'Total Payouts', value: '$28M+' },
+  { label: 'Total Payouts', value: '₹200Cr+' },
 ];
 
 const features = [

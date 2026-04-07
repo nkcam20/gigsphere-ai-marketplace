@@ -121,7 +121,7 @@ export default function ChatClient({ params }: { params: Promise<{ contractId: s
             <span className={`badge ${contract.status === 'active' ? 'badge-success' : contract.status === 'completed' ? 'badge-primary' : 'badge-warning'}`}>
               {contract.status.toUpperCase()}
             </span>
-            <span className="gradient-text" style={{ fontSize: 16, fontWeight: 700 }}>${contract.amount.toLocaleString()}</span>
+            <span className="gradient-text" style={{ fontSize: 16, fontWeight: 700 }}>₹{contract.amount.toLocaleString('en-IN')}</span>
           </div>
         </div>
       </div>

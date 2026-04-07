@@ -1,6 +1,10 @@
 import { v4 as uuidv4 } from 'uuid';
 import type { User, Gig, Proposal, Contract, Message, Review, Payment } from '@/types';
 
+// ==================== CONFIGURATION ====================
+export const CURRENCY_SYMBOL = '₹';
+export const formatMoney = (amount: number) => `${CURRENCY_SYMBOL}${amount.toLocaleString('en-IN')}`;
+
 const DEMO_USERS: User[] = [
   {
     id: 'u1',
@@ -23,7 +27,7 @@ const DEMO_USERS: User[] = [
     avatar_url: '',
     bio: 'Full-stack developer with 8 years of experience. Specialized in React, Node.js, and cloud architecture. Built 50+ production apps.',
     skills: ['React', 'Node.js', 'TypeScript', 'AWS', 'PostgreSQL', 'GraphQL'],
-    hourly_rate: 95,
+    hourly_rate: 4500,
     rating: 4.8,
     total_reviews: 47,
     created_at: '2024-02-01T10:00:00Z',
@@ -36,7 +40,7 @@ const DEMO_USERS: User[] = [
     avatar_url: '',
     bio: 'UI/UX Designer & Brand Strategist. Passionate about creating beautiful, intuitive interfaces. Figma expert.',
     skills: ['UI/UX Design', 'Figma', 'Branding', 'Motion Design', 'Design Systems'],
-    hourly_rate: 85,
+    hourly_rate: 3500,
     rating: 4.9,
     total_reviews: 62,
     created_at: '2024-01-20T10:00:00Z',
@@ -49,7 +53,7 @@ const DEMO_USERS: User[] = [
     avatar_url: '',
     bio: 'Machine Learning Engineer specializing in NLP and computer vision. PhD in AI from MIT.',
     skills: ['Python', 'TensorFlow', 'PyTorch', 'NLP', 'Computer Vision', 'MLOps'],
-    hourly_rate: 150,
+    hourly_rate: 8000,
     rating: 5.0,
     total_reviews: 18,
     created_at: '2024-03-01T10:00:00Z',
@@ -88,7 +92,7 @@ const DEMO_GIGS: Gig[] = [
     client_id: 'u1',
     title: 'Build AI-Powered SaaS Dashboard',
     description: 'Looking for a senior full-stack developer to build a comprehensive analytics dashboard with AI-driven insights. The platform should include real-time data visualization, predictive analytics, and automated reporting. Must have experience with React, Node.js, and integrating ML models.\n\nKey Requirements:\n- Real-time data streaming\n- Interactive D3.js charts\n- AI prediction engine integration\n- Multi-tenant architecture\n- Role-based access control',
-    budget: 15000,
+    budget: 450000,
     category: 'Web Development',
     skills_required: ['React', 'Node.js', 'TypeScript', 'D3.js', 'PostgreSQL'],
     status: 'open',
@@ -100,7 +104,7 @@ const DEMO_GIGS: Gig[] = [
     client_id: 'u1',
     title: 'Mobile App UI/UX Redesign',
     description: 'Complete redesign of our mobile application (iOS & Android). We need a modern, intuitive experience that delights users. The app has 100K+ active users and we want to reduce churn through better UX.\n\nScope:\n- User research & personas\n- Complete UI kit in Figma\n- Design system creation\n- Prototype for user testing\n- Developer handoff documentation',
-    budget: 8000,
+    budget: 250000,
     category: 'Design',
     skills_required: ['UI/UX Design', 'Figma', 'Mobile Design', 'Design Systems'],
     status: 'open',
@@ -112,48 +116,12 @@ const DEMO_GIGS: Gig[] = [
     client_id: 'u6',
     title: 'NLP Model for Financial Document Analysis',
     description: 'Develop a custom NLP model to analyze financial documents, extract key metrics, and generate summary reports. The model should handle SEC filings, annual reports, and earnings transcripts.\n\nDeliverables:\n- Custom fine-tuned transformer model\n- REST API for inference\n- Evaluation metrics dashboard\n- Documentation & training guide',
-    budget: 25000,
+    budget: 1250000,
     category: 'AI/ML',
     skills_required: ['Python', 'NLP', 'TensorFlow', 'PyTorch', 'Finance'],
     status: 'open',
     proposals_count: 3,
     created_at: '2024-03-20T10:00:00Z',
-  },
-  {
-    id: 'g4',
-    client_id: 'u6',
-    title: 'Blockchain Smart Contract Development',
-    description: 'Build and audit smart contracts for a decentralized lending platform on Ethereum. Must include comprehensive testing and security audit.\n\nRequirements:\n- ERC-20 token contract\n- Lending pool contracts\n- Governance mechanism\n- Full test coverage\n- Security audit report',
-    budget: 20000,
-    category: 'Blockchain',
-    skills_required: ['Solidity', 'Ethereum', 'Smart Contracts', 'Security'],
-    status: 'in_progress',
-    proposals_count: 6,
-    created_at: '2024-03-10T10:00:00Z',
-  },
-  {
-    id: 'g5',
-    client_id: 'u1',
-    title: 'DevOps Infrastructure Setup',
-    description: 'Set up a complete CI/CD pipeline and cloud infrastructure on AWS. Need automated deployments, monitoring, and scaling.\n\nScope:\n- Terraform IaC\n- GitHub Actions CI/CD\n- EKS Kubernetes cluster\n- Monitoring with Grafana/Prometheus\n- Auto-scaling policies',
-    budget: 12000,
-    category: 'DevOps',
-    skills_required: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'CI/CD'],
-    status: 'open',
-    proposals_count: 4,
-    created_at: '2024-03-22T10:00:00Z',
-  },
-  {
-    id: 'g6',
-    client_id: 'u6',
-    title: 'E-Commerce Platform Development',
-    description: 'Build a high-performance e-commerce platform with advanced features including AI-powered product recommendations, real-time inventory management, and multi-currency support.\n\nFeatures:\n- Product catalog with search\n- Shopping cart & checkout\n- Payment gateway integration\n- Admin dashboard\n- Analytics & reporting',
-    budget: 18000,
-    category: 'Web Development',
-    skills_required: ['Next.js', 'Node.js', 'PostgreSQL', 'Stripe', 'Redis'],
-    status: 'open',
-    proposals_count: 7,
-    created_at: '2024-03-25T10:00:00Z',
   },
 ];
 
@@ -163,7 +131,7 @@ const DEMO_PROPOSALS: Proposal[] = [
     gig_id: 'g1',
     freelancer_id: 'u2',
     cover_letter: 'I\'m a senior full-stack developer with extensive experience building analytics dashboards. I\'ve worked with Fortune 500 companies on similar projects, integrating ML pipelines with real-time data visualization. My tech stack aligns perfectly with your requirements - React, Node.js, TypeScript, and D3.js are my daily tools. I can deliver a production-ready MVP in 6 weeks.',
-    bid_amount: 14000,
+    bid_amount: 420000,
     estimated_days: 42,
     status: 'pending',
     ai_score: 92,
@@ -171,34 +139,6 @@ const DEMO_PROPOSALS: Proposal[] = [
     ai_strengths: ['Perfect tech stack alignment', 'Enterprise dashboard experience', 'Strong portfolio'],
     ai_weaknesses: ['Slightly under budget which may affect scope'],
     created_at: '2024-03-16T10:00:00Z',
-  },
-  {
-    id: 'p2',
-    gig_id: 'g2',
-    freelancer_id: 'u3',
-    cover_letter: 'As a UI/UX designer with 62 completed projects and a 4.9 rating, I bring both creative excellence and user-centered methodology. I\'ve redesigned apps with similar user bases and consistently improved retention metrics by 30-40%. My process includes thorough user research, rapid prototyping, and iterative design sprints.',
-    bid_amount: 7500,
-    estimated_days: 28,
-    status: 'pending',
-    ai_score: 96,
-    ai_reasoning: 'Outstanding match. Proven track record in mobile redesigns with measurable impact on user retention.',
-    ai_strengths: ['Exceptional portfolio', 'Quantifiable results', 'Complete design process'],
-    ai_weaknesses: ['None significant'],
-    created_at: '2024-03-19T10:00:00Z',
-  },
-  {
-    id: 'p3',
-    gig_id: 'g3',
-    freelancer_id: 'u4',
-    cover_letter: 'With a PhD in AI from MIT and specialized experience in financial NLP, I\'m uniquely positioned for this project. I\'ve built transformer models for hedge funds processing millions of documents. My approach includes custom fine-tuning on domain-specific data with rigorous evaluation protocols.',
-    bid_amount: 23000,
-    estimated_days: 56,
-    status: 'pending',
-    ai_score: 98,
-    ai_reasoning: 'Perfect candidate. PhD-level expertise in exact domain with production experience in financial NLP.',
-    ai_strengths: ['Domain expertise', 'Academic credentials', 'Production ML experience', 'Financial sector knowledge'],
-    ai_weaknesses: ['Higher budget but justified by expertise level'],
-    created_at: '2024-03-21T10:00:00Z',
   },
 ];
 
@@ -208,7 +148,7 @@ const DEMO_CONTRACTS: Contract[] = [
     gig_id: 'g4',
     client_id: 'u6',
     freelancer_id: 'u2',
-    amount: 20000,
+    amount: 1500000,
     status: 'active',
     deliverables: 'Smart contract suite for decentralized lending platform including ERC-20 token, lending pool, governance, full test coverage, and security audit.',
     created_at: '2024-03-12T10:00:00Z',
@@ -228,25 +168,9 @@ const DEMO_MESSAGES: Message[] = [
     id: 'm2',
     contract_id: 'c1',
     sender_id: 'u2',
-    content: 'Thanks Lisa! I\'m excited to work on this. Here\'s my proposed timeline:\n\nWeek 1-2: Architecture & ERC-20 token\nWeek 3-4: Lending pool contracts\nWeek 5: Governance mechanism\nWeek 6: Testing & audit\n\nDoes this work for you?',
+    content: 'Thanks Lisa! I\'m excited to work on this. Here\'s my proposed timeline:\n\nWeek 1-2: Architecture & ERC-20 token\nWeek 3-4: Lending pool contracts.\n\nDoes this work for you?',
     read: true,
     created_at: '2024-03-12T11:30:00Z',
-  },
-  {
-    id: 'm3',
-    contract_id: 'c1',
-    sender_id: 'u6',
-    content: 'Perfect timeline! Let\'s go with it. One thing - can you prioritize the security audit? We want to launch with confidence.',
-    read: true,
-    created_at: '2024-03-12T12:00:00Z',
-  },
-  {
-    id: 'm4',
-    contract_id: 'c1',
-    sender_id: 'u2',
-    content: 'Absolutely! I\'ll integrate security best practices throughout development and run automated audits at each milestone. The final week will have a comprehensive manual audit as well.',
-    read: false,
-    created_at: '2024-03-12T12:30:00Z',
   },
 ];
 
@@ -260,24 +184,6 @@ const DEMO_REVIEWS: Review[] = [
     comment: 'Alex is an exceptional developer. Delivered ahead of schedule with outstanding code quality. Communication was excellent throughout. Highly recommend!',
     created_at: '2024-02-20T10:00:00Z',
   },
-  {
-    id: 'r2',
-    contract_id: 'c1',
-    reviewer_id: 'u1',
-    reviewee_id: 'u3',
-    rating: 5,
-    comment: 'Maya\'s designs are stunning. She truly understood our brand and created a design system that our team loves. The attention to detail is remarkable.',
-    created_at: '2024-02-25T10:00:00Z',
-  },
-  {
-    id: 'r3',
-    contract_id: 'c1',
-    reviewer_id: 'u6',
-    reviewee_id: 'u4',
-    rating: 5,
-    comment: 'James built an incredible NLP model that exceeded our expectations. His academic rigor combined with practical engineering skills is rare. The model accuracy is phenomenal.',
-    created_at: '2024-03-01T10:00:00Z',
-  },
 ];
 
 const DEMO_PAYMENTS: Payment[] = [
@@ -285,7 +191,7 @@ const DEMO_PAYMENTS: Payment[] = [
     id: 'pay1',
     contract_id: 'c1',
     stripe_payment_id: 'pi_demo_123',
-    amount: 20000,
+    amount: 1500000,
     status: 'paid',
     created_at: '2024-03-12T10:00:00Z',
   },
@@ -331,6 +237,16 @@ function setStore<T>(key: string, data: T[]): void {
   if (typeof window === 'undefined') return;
   localStorage.setItem(`gigsphere_${key}`, JSON.stringify(data));
 }
+
+// AI Bot Reply Logic
+const getBotReply = (content: string) => {
+  const c = content.toLowerCase();
+  if (c.includes('hello') || c.includes('hi')) return 'Hello! How can I assist you with the project today?';
+  if (c.includes('status')) return 'The project is currently proceeding as per the agreed milestones. Is there anything specific you\'d like to check?';
+  if (c.includes('payment') || c.includes('money') || c.includes('rupees')) return 'All payments are handled securely via our escrow system in Rupees (₹).';
+  if (c.includes('deadline') || c.includes('time')) return 'We are on track to meet our next deadline. I will update you if there are any changes.';
+  return 'That sounds great! I\'m on it. Let me know if you need anything else.';
+};
 
 export const db = {
   users: {
@@ -499,6 +415,25 @@ export const db = {
         created_at: new Date().toISOString(),
       };
       messages.push(newMessage);
+
+      // Auto-Bot Reply Integration
+      const contract = getStore('contracts', DEMO_CONTRACTS).find(c => c.id === message.contract_id);
+      if (contract) {
+        const otherId = contract.client_id === message.sender_id ? contract.freelancer_id : contract.client_id;
+        setTimeout(() => {
+          const botMsgs = getStore('messages', DEMO_MESSAGES);
+          botMsgs.push({
+            id: uuidv4(),
+            contract_id: message.contract_id,
+            sender_id: otherId,
+            content: getBotReply(message.content),
+            read: false,
+            created_at: new Date().toISOString(),
+          });
+          setStore('messages', botMsgs);
+        }, 1000);
+      }
+
       setStore('messages', messages);
       return newMessage;
     },

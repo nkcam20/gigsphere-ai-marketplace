@@ -84,7 +84,7 @@ export default function GigDetailClient({ params }: { params: Promise<{ id: stri
     </div>
   );
 
-  const formatBudget = (n: number) => `$${n.toLocaleString()}`;
+  const formatBudget = (n: number) => `₹${n.toLocaleString('en-IN')}`;
   const isOwner = user?.id === gig.client_id;
   const isFreelancer = user?.role === 'freelancer';
   const alreadyApplied = proposals.some(p => p.freelancer_id === user?.id);
@@ -180,7 +180,7 @@ export default function GigDetailClient({ params }: { params: Promise<{ id: stri
                             <div>
                               <div style={{ fontSize: 15, fontWeight: 600 }}>{freelancer?.full_name}</div>
                               <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                                ★ {freelancer?.rating} · ${freelancer?.hourly_rate}/hr · {freelancer?.total_reviews} reviews
+                                ★ {freelancer?.rating} · ₹{freelancer?.hourly_rate}/hr · {freelancer?.total_reviews} reviews
                               </div>
                             </div>
                           </div>
@@ -315,13 +315,13 @@ export default function GigDetailClient({ params }: { params: Promise<{ id: stri
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                     <div>
-                      <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Bid Amount ($)</label>
+                      <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'block' }}>Bid Amount (₹)</label>
                       <input
                         type="number"
                         value={proposalForm.bid_amount}
                         onChange={(e) => setProposalForm({ ...proposalForm, bid_amount: e.target.value })}
                         className="input-field"
-                        placeholder="10000"
+                        placeholder="50000"
                         required
                         min={1}
                       />

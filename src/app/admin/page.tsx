@@ -37,7 +37,7 @@ export default function AdminDashboard() {
   const clients = users.filter(u => u.role === 'client');
 
   const metrics = [
-    { label: 'Total Revenue', value: `$${totalRevenue.toLocaleString()}`, color: '#00cec9', icon: '💰', sub: `Platform fee: $${platformFee.toLocaleString()}` },
+    { label: 'Total Revenue', value: `₹${totalRevenue.toLocaleString('en-IN')}`, color: '#00cec9', icon: '💰', sub: `Platform fee: ₹${platformFee.toLocaleString('en-IN')}` },
     { label: 'Total Users', value: users.length.toString(), color: '#6c5ce7', icon: '👥', sub: `${clients.length} clients · ${freelancers.length} freelancers` },
     { label: 'Active Gigs', value: gigs.filter(g => g.status === 'open').length.toString(), color: '#fd79a8', icon: '🎯', sub: `${gigs.length} total gigs` },
     { label: 'Contracts', value: contracts.length.toString(), color: '#fdcb6e', icon: '📋', sub: `${contracts.filter(c => c.status === 'active').length} active` },
@@ -155,7 +155,7 @@ export default function AdminDashboard() {
                     <tr key={g.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
                       <td style={{ padding: '12px 16px', fontWeight: 600, maxWidth: 250, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{g.title}</td>
                       <td style={{ padding: '12px 16px' }}><span className="badge badge-primary" style={{ fontSize: 10 }}>{g.category}</span></td>
-                      <td style={{ padding: '12px 16px' }}><span className="gradient-text" style={{ fontWeight: 700 }}>${g.budget.toLocaleString()}</span></td>
+                      <td style={{ padding: '12px 16px' }}><span className="gradient-text" style={{ fontWeight: 700 }}>₹{g.budget.toLocaleString('en-IN')}</span></td>
                       <td style={{ padding: '12px 16px' }}>
                         <span className={`badge ${g.status === 'open' ? 'badge-success' : 'badge-warning'}`} style={{ fontSize: 10 }}>
                           {g.status.toUpperCase()}
@@ -187,8 +187,8 @@ export default function AdminDashboard() {
                     <tr key={p.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
                       <td style={{ padding: '12px 16px', fontFamily: 'monospace', fontSize: 11, color: 'var(--text-muted)' }}>{p.stripe_payment_id}</td>
                       <td style={{ padding: '12px 16px', color: 'var(--text-secondary)' }}>{p.contract_id.slice(0, 8)}...</td>
-                      <td style={{ padding: '12px 16px' }}><span className="gradient-text" style={{ fontWeight: 700 }}>${p.amount.toLocaleString()}</span></td>
-                      <td style={{ padding: '12px 16px', color: 'var(--success)' }}>${(p.amount * 0.1).toLocaleString()}</td>
+                      <td style={{ padding: '12px 16px' }}><span className="gradient-text" style={{ fontWeight: 700 }}>₹{p.amount.toLocaleString('en-IN')}</span></td>
+                      <td style={{ padding: '12px 16px', color: 'var(--success)' }}>₹{(p.amount * 0.1).toLocaleString('en-IN')}</td>
                       <td style={{ padding: '12px 16px' }}><span className="badge badge-success" style={{ fontSize: 10 }}>{p.status.toUpperCase()}</span></td>
                       <td style={{ padding: '12px 16px', color: 'var(--text-muted)' }}>{new Date(p.created_at).toLocaleDateString()}</td>
                     </tr>

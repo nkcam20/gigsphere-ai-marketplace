@@ -36,7 +36,7 @@ export default function FreelancerDashboard() {
     Math.round(proposals.reduce((sum, p) => sum + (p.ai_score || 0), 0) / proposals.length) : 0;
 
   const metrics = [
-    { label: 'Total Earned', value: `$${totalEarned.toLocaleString()}`, color: '#00cec9', icon: '💰' },
+    { label: 'Total Earned', value: `₹${totalEarned.toLocaleString('en-IN')}`, color: '#00cec9', icon: '💰' },
     { label: 'Active Jobs', value: activeContracts.toString(), color: '#6c5ce7', icon: '🔥' },
     { label: 'Pending', value: pendingProposals.toString(), color: '#fdcb6e', icon: '⏳' },
     { label: 'Avg AI Score', value: avgScore.toString(), color: '#fd79a8', icon: '🧠' },
@@ -130,7 +130,7 @@ export default function FreelancerDashboard() {
                                 <span className={`badge ${p.status === 'accepted' ? 'badge-success' : p.status === 'rejected' ? 'badge-danger' : 'badge-warning'}`} style={{ fontSize: 10 }}>
                                   {p.status.toUpperCase()}
                                 </span>
-                                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Bid: ${p.bid_amount.toLocaleString()}</span>
+                                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Bid: ₹{p.bid_amount.toLocaleString('en-IN')}</span>
                               </div>
                             </div>
                             {p.ai_score && (
@@ -196,7 +196,7 @@ export default function FreelancerDashboard() {
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                               <span className="badge badge-success">{c.status.toUpperCase()}</span>
-                              <span className="gradient-text" style={{ fontSize: 18, fontWeight: 800 }}>${c.amount.toLocaleString()}</span>
+                              <span className="gradient-text" style={{ fontSize: 18, fontWeight: 800 }}>₹{c.amount.toLocaleString('en-IN')}</span>
                             </div>
                           </div>
                         </div>
